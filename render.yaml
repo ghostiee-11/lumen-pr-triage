@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: lumen-pr-triage
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /liveness
+    envVars:
+      - key: GH_TOKEN
+        sync: false
