@@ -1,0 +1,15 @@
+name: keep-awake
+
+# Render's free plan sleeps after 15 idle minutes, which pauses the GitHub fetch.
+# Set the repo variable RENDER_URL (e.g. https://lumen-pr-triage.onrender.com) to turn this on.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    if: vars.RENDER_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 90 "${{ vars.RENDER_URL }}/liveness"
