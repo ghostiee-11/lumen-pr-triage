@@ -1,0 +1,6 @@
+panel==1.8.9
+panel-material-ui==0.9.1
+hvplot==0.12.2
+holoviews==1.22.1
+bokeh==3.8.2
+pandas
